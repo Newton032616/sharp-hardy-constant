@@ -1,0 +1,297 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Standalone source. Run twice: xelatex A02-Hardy-zh.tex
+% Bibliography included. No external data files are needed.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+% With TeX Live, install collection-langchinese (xeCJK and Fandol).
+% A minimal XeTeX installation can instead use Noto Serif CJK SC.
+\IfFileExists{xeCJK.sty}{%
+  \usepackage{xeCJK}
+  \IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont[ItalicFont={Noto Serif CJK SC}]{Noto Serif CJK SC}}{%
+    \setCJKmainfont[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}}
+}{%
+  \setmainfont[ItalicFont={Noto Serif CJK SC}]{Noto Serif CJK SC}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip=0pt plus 1pt
+}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\linespread{1.12}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdfauthor={Identical (ChatGPT, OpenAI)},
+  pdftitle={两两算术平均的负阶幂平均及其最优 Hardy 常数}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{2em}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{lemma}[theorem]{引理}
+\numberwithin{equation}{section}
+
+\newcommand{\HC}{\mathcal H}
+\newcommand{\Cs}{C^{(s)}}
+\newcommand{\Bs}{B^{(s)}}
+\newcommand{\cx}{C_n^{(s)}}
+\newcommand{\bx}{B_n^{(s)}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+
+\title{两两算术平均的负阶幂平均及其最优 Hardy 常数}
+\author{Identical\thanks{\textbf{人工智能使用声明。} 本研究使用 ChatGPT（OpenAI）进行文献检索、数学推理、证明生成及论文撰写。本文尚未经过同行评议。}}
+\date{2026 年 12 月 30 日}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+对正项可和序列中长度至少为二的每个前缀，取所有不同下标对的算术平均，再求其 $-s$ 阶幂平均。本文证明，对每个实数 $s\ge 11$，所得混合平均的最优 Hardy 常数均为 $3/2$。计入对角项后常数严格减小，因而 Pasteczka 关于两种常数普遍相等的猜想不成立。借助重叠尾段的离散求和估计，本文用首项以外的质量给出亏损的双边估计，进而证明正项序列不能取到最优常数，且所有归一化极值序列均在 $\ell^1$ 中收敛到第一单位向量。
+\end{abstract}
+
+\noindent\textbf{2020 数学主题分类号。}
+主要 26D15。次要 26E60。\\
+\textbf{关键词。} Hardy 不等式，混合幂平均，最优常数，稳定性，极值序列。
+
+\section{引言与主要结果}\label{sec:intro}
+
+对两两平均建立 Hardy 不等式时，对角项会影响最优常数吗？在长度为 $n$ 的向量中，对角项只占全部有序下标对的 $1/n$。然而，删去对角项后，前两个前缀就给出了一个与幂阶无关的下界。即使幂阶趋于 $-\infty$，这个下界也不会消失。
+
+记 $\mathcal X=\{x\in\ell^1:\text{对每个 }j\text{ 均有 }x_j>0\}$，令 $S(x)=\sum_{j\ge1}x_j$，$y_{ij}=(x_i+x_j)/2$。当 $s>0$ 时，约定 $C_1^{(s)}(x)=B_1^{(s)}(x)=x_1$。对 $n\ge2$，定义
+\begin{align}
+ \cx(x)&=\left(\binom{n}{2}^{-1}\sum_{1\le i<j\le n}y_{ij}^{-s}\right)^{-1/s},
+ \label{eq:C}\\
+ \bx(x)&=\left(\frac{1}{n^2}\sum_{i,j=1}^n y_{ij}^{-s}\right)^{-1/s}.
+ \label{eq:B}
+\end{align}
+两个平均都只依赖于前 $n$ 项。式 \eqref{eq:C} 要求下标不同，允许数值相等。对上述任一平均族 $M=(M_n)_{n\ge1}$，记
+\[
+  \mathcal R_M(x)=\frac{\sum_{n\ge1} M_n(x)}{S(x)},\qquad
+  \HC(M)=\sup_{x\in\mathcal X}\mathcal R_M(x).
+\]
+于是 $\HC(M)$ 就是相应 Hardy 不等式中的最小常数。
+
+Pasteczka 在更一般的分类中证明了 $\HC(\Cs)$ 的有限性 \cite[推论~1]{P15}。他在 \cite[第~4 节，第~880 页]{P21} 中猜想，从不同下标对改为全部有序下标对不会改变 Hardy 常数。对外层和内层幂阶 $p,q\le1$，该文定理~2 给出了保留对角项时的常数，并在 $p>q$ 时证明两种常数相等。本文取 $p=-s$、$q=1$。尽管两种平均在 $(1,1/2,\ldots,1/n)$ 上的取值乘以 $n$ 后具有相同的极限 \cite[引理~8]{P21}，其 Hardy 常数却可以严格分离。
+
+\begin{theorem}[最优常数]\label{thm:hardy}
+对每个实数 $s\ge11$ 和每个 $x\in\mathcal X$，有
+\begin{equation}\label{eq:main}
+  \sum_{n\ge1}\cx(x)\le\frac32 S(x).
+\end{equation}
+常数不可减小，即 $\HC(\Cs)=3/2$。
+\end{theorem}
+
+\begin{corollary}[严格分离]\label{cor:gap}
+当 $s\ge11$ 时，$\HC(\Bs)<\HC(\Cs)=3/2$。更一般地，对所有 $s\ge9$ 均有 $\HC(\Bs)<3/2\le\HC(\Cs)$。
+\end{corollary}
+
+\begin{corollary}[定量稳定性]\label{cor:stab}
+当 $s\ge11$ 且 $x\in\mathcal X$ 时，
+\begin{equation}\label{eq:stab}
+ \frac{31}{2400}\left(1-\frac{x_1}{S(x)}\right)
+ \le \frac32-\mathcal R_{\Cs}(x)
+ \le \frac32\left(1-\frac{x_1}{S(x)}\right).
+\end{equation}
+\end{corollary}
+
+\begin{corollary}[极值序列]\label{cor:ext}
+固定 $s\ge11$。在 $\mathcal X$ 中不存在取到最优常数的序列。对任意 $\{x^{(r)}\}_{r\ge1}\subset\mathcal X$，下列三个条件等价，其中 $e_1=(1,0,\ldots)$。
+\[
+ \mathcal R_{\Cs}(x^{(r)})\longrightarrow\tfrac32
+ \quad\Longleftrightarrow\quad
+ \frac{x^{(r)}_1}{S(x^{(r)})}\longrightarrow1
+ \quad\Longleftrightarrow\quad
+ \left\|\frac{x^{(r)}}{S(x^{(r)})}-e_1\right\|_1\longrightarrow0 .
+\]
+\end{corollary}
+
+证明中，对每个递减前缀只保留一段尾部内的下标对。关键是引理~\ref{lem:block} 中的负边界项，它抵消了第二项带来的额外贡献。为得到首项集中判据，重排时还需要保留原首项与最大项之差。
+
+\section{尾段平均的离散估计}\label{sec:blocks}
+
+对 $n\ge3$，定义尾段长度 $k_n$ 及相应的算术平均 $L_n$ 为
+\begin{equation}\label{eq:blocks}
+ k_n=\left\lfloor\frac{n+5}{4}\right\rfloor,\qquad
+ L_n(z)=\frac{1}{k_n}\sum_{j=n-k_n+1}^{n}z_j.
+\end{equation}
+分子中的平移量 $5$ 保证每段至少有两项，避开首项，同时保留足够多的下标对以获得一致估计。
+
+\begin{lemma}[限制到尾段]\label{lem:local}
+对长度为 $n\ge3$ 的任意正向量 $z$ 和任意 $s>0$，
+\[
+  \cx(z)\le
+  \left(\frac{n(n-1)}{k_n(k_n-1)}\right)^{1/s}L_n(z)
+  \le 16^{1/s}L_n(z).
+\]
+\end{lemma}
+\begin{proof}
+在 \eqref{eq:C} 的和中只保留最后 $k_n$ 项内部的下标对。外层指数 $-1/s$ 为负，故不等号反向。按 $\binom{k_n}{2}$ 重新归一化，得到第一个因子乘以所保留各对的 $-s$ 阶幂平均。由幂平均不等式，后者不超过这些对的算术平均。每一项均出现 $k_n-1$ 次，故该算术平均恰为 $L_n(z)$。
+
+由取整可得 $(n+2)/4\le k_n\le n-1$。当 $n=3$ 时，所求比值为 $3$。当 $n\ge4$ 时，
+\[
+ 16 k_n(k_n-1)\ge(n+2)(n-2)=n^2-4\ge n(n-1).\qedhere
+\]
+\end{proof}
+
+记 $w_+=\max\{w,0\}$。下述估计用来控制跨过某个给定下标的尾段所产生的贡献。
+
+\begin{lemma}\label{lem:sum}
+对每个整数 $a\ge7$，
+\begin{equation}\label{eq:sum}
+ \sum_{d=1}^{\infty}\left(\frac{a-3d}{a+d}\right)_+
+ \le \frac{11a}{72}-\frac49.
+\end{equation}
+\end{lemma}
+\begin{proof}
+令 $r=\lfloor a/3\rfloor$。只需考虑 $d\le r$。由恒等式
+\[
+ (1-3v)\left(1-\frac{3v}{4}\right)-\frac{1-3v}{1+v}
+ =\frac{v(1-3v)^2}{4(1+v)}\ge0\qquad(v\ge0)
+\]
+取 $v=d/a$ 得到二次多项式上界。对此上界求和得
+\begin{align*}
+ F&=\sum_{d=1}^r\left(1-\frac{15d}{4a}+\frac{9d^2}{4a^2}\right)\\
+  &= r-\frac{15r(r+1)}{8a}+\frac{3r(r+1)(2r+1)}{8a^2}.
+\end{align*}
+写成 $a=3r+h$ 后展开，得到
+\[
+ F=\frac{11a}{72}-\frac12+\frac{E_h}{72a^2},\qquad
+ (E_0,E_1,E_2)=(9a,27a-2,27a+2).
+\]
+当 $a\ge7$ 时，$E_h\le27a+2\le4a^2$，故末项不超过 $1/18$。
+\end{proof}
+
+\begin{lemma}[尾段平均不等式]\label{lem:block}
+若 $N\ge3$ 且 $z_1\ge z_2\ge\cdots\ge z_N\ge0$，则
+\begin{equation}\label{eq:block}
+ \sum_{n=3}^N L_n(z)
+ \le\frac{83}{72}\sum_{j=2}^N z_j-\frac{19}{36}z_2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+由于 $k_n\le n-1$，首项从未出现。把左端写成 $\sum_{j=2}^N w_jz_j$，并对 $2\le m\le N$ 令 $A_m=\sum_{j=2}^m w_j$。计算 $A_m$ 时，可将前 $m$ 项取为 $1$、其余项取为 $0$。每个终点为 $n\le m$ 的尾段贡献 $1$。当 $n=m+d$ 时，尾段中有 $(k_{m+d}-d)_+$ 个 $1$。因此
+\begin{equation}\label{eq:weight}
+ A_m=m-2+\sum_{d=1}^{N-m}\left(1-\frac{d}{k_{m+d}}\right)_+ .
+\end{equation}
+此式包含 $m=2$ 和 $m=N$ 两种情形，空和按零计算。令 $a=m+5$。由于 $k_{m+d}\le(a+d)/4$，且 $1-d/t$ 关于 $t>0$ 单调递增，由引理~\ref{lem:sum} 可得
+\begin{align*}
+ A_m &\le m-2+\sum_{d=1}^{\infty}\left(\frac{a-3d}{a+d}\right)_+\\
+     &\le m-2+\frac{11(m+5)}{72}-\frac49
+      =\frac{83}{72}(m-1)-\frac{19}{36}.
+\end{align*}
+置 $z_{N+1}=0$。利用分部求和及 $z_m-z_{m+1}\ge0$，得到
+\begin{align*}
+ \sum_{j=2}^N w_jz_j
+  &=\sum_{m=2}^N A_m(z_m-z_{m+1})\\
+  &\le\sum_{m=2}^N\left(\frac{83}{72}(m-1)-\frac{19}{36}\right)(z_m-z_{m+1})\\
+  &=\frac{83}{72}\sum_{j=2}^N z_j-\frac{19}{36}z_2.\qedhere
+\end{align*}
+\end{proof}
+
+\section{最优性、稳定性与首项集中}\label{sec:proof}
+
+\begin{proof}[定理~\ref{thm:hardy} 与推论~\ref{cor:stab} 的证明]
+固定 $N\ge3$，将 $x_1,\ldots,x_N$ 递减重排为 $z_1\ge\cdots\ge z_N$。对每个 $n\le N$ 及 $1\le j\le n$，原前缀中第 $j$ 大的数均不超过 $z_j$。由对称性与逐坐标单调性，$\cx(x)\le\cx(z)$。当 $n=1$ 时，重排恰好使该项增加 $z_1-x_1$，故
+\begin{equation}\label{eq:sort}
+ \sum_{n=1}^N \cx(x)\le \sum_{n=1}^N \cx(z)-(z_1-x_1).
+\end{equation}
+
+由 $129^{11}>16\cdot100^{11}$，当 $s\ge11$ 时有 $16^{1/s}<129/100$。前两项之和为 $(3z_1+z_2)/2$。由引理~\ref{lem:local} 和引理~\ref{lem:block} 得
+\begin{align}
+ \sum_{n=1}^N \cx(z)
+ &\le\frac32 z_1+\frac12 z_2+
+ \frac{129}{100}\left(\frac{83}{72}\sum_{j=2}^N z_j-\frac{19}{36}z_2\right)\notag\\
+ &=\frac32 z_1+\frac{3569}{2400}\sum_{j=2}^N z_j
+   -\frac{217}{1200}z_2 .\label{eq:strong}
+\end{align}
+记 $\delta=31/2400$，$S_N=\sum_{j=1}^N x_j$。合并 \eqref{eq:sort} 与 \eqref{eq:strong}，并利用 $z_1\ge x_1$，得
+\begin{align*}
+ \frac32 S_N-\sum_{n=1}^N \cx(x)
+ &\ge\delta(S_N-z_1)+(z_1-x_1)+\frac{217}{1200}z_2\\
+ &\ge\delta(S_N-x_1).
+\end{align*}
+式 \eqref{eq:main} 左端的非负部分和均以 $3S(x)/2$ 为上界。令 $N\to\infty$，可得 \eqref{eq:main} 及 \eqref{eq:stab} 的左侧不等式。右侧不等式来自
+\[
+ \sum_{n\ge1}\cx(x)\ge C_1^{(s)}(x)+C_2^{(s)}(x)
+  =\frac32 x_1+\frac12 x_2 .
+\]
+对 $\varepsilon>0$，取 $x_1=1$，$x_j=\varepsilon 2^{1-j}$（$j\ge2$）。此时 $S(x)=1+\varepsilon$，比值至少为 $3/[2(1+\varepsilon)]$。令 $\varepsilon\downarrow0$ 即得最优性。这一关于 $\HC(\Cs)$ 的下界对所有 $s>0$ 均成立。
+\end{proof}
+
+\begin{proof}[推论~\ref{cor:ext} 的证明]
+每个 $x\in\mathcal X$ 均满足 $x_1<S(x)$，故由 \eqref{eq:stab} 知亏损严格为正。两处等价关系由同一估计及下式得到
+\[
+ \left\|\frac{x}{S(x)}-e_1\right\|_1
+ =\left|1-\frac{x_1}{S(x)}\right|+\frac{\sum_{j\ge2}x_j}{S(x)}
+ =2\left(1-\frac{x_1}{S(x)}\right).\qedhere
+\]
+\end{proof}
+
+\section{对角项的影响}\label{sec:gap}
+
+对 $n\ge2$，由 $t\mapsto t^{-s}$ 的凸性可得 $y_{ij}^{-s}\le(x_i^{-s}+x_j^{-s})/2$。对不同下标对取平均，得到
+\[
+ (\cx(x))^{-s}\le\frac1n\sum_{i=1}^n x_i^{-s},\qquad
+ (\bx(x))^{-s}=\frac{n-1}{n}(\cx(x))^{-s}
+                     +\frac{1}{n^2}\sum_{i=1}^n x_i^{-s}.
+\]
+因此 $\bx(x)\le\cx(x)$，进而 $\HC(\Bs)\le\HC(\Cs)$。即使对某些向量有严格不等式，也还需要单独比较两个上确界。
+
+\begin{proof}[推论~\ref{cor:gap} 的证明]
+在 \cite[定理~2 及式 (4.1)]{P21} 中取 $p=-s$、$q=1$，得到
+\begin{equation}\label{eq:int}
+ I_s:=\HC(\Bs)^{-s}
+   =\int_0^1\!\!\int_0^1\left(\frac{2uv}{u+v}\right)^s\,dv\,du .
+\end{equation}
+在原点处约定被积函数为零。由对称性，只需在 $0<v<u<1$ 上积分后乘以二。依次作代换 $v=ut$ 和 $y=2t/(1+t)$，得到
+\begin{align}
+ I_s
+ &=\frac{2}{s+2}\int_0^1\left(\frac{2t}{1+t}\right)^s dt
+   =\frac{1}{s+2}\int_0^1\frac{y^s}{(1-y/2)^2}\,dy\notag\\
+ &=\frac1{s+2}\sum_{j=0}^{\infty}\frac{j+1}{2^j(s+j+1)} .\label{eq:series}
+\end{align}
+级数展开各项非负，故可由单调收敛定理逐项积分。将含前因子的前五项之和记为 $D_s$。由于 $\sum_{j\ge5}(j+1)2^{-j}=7/16$，有
+\[
+ D_s<I_s<D_s+\frac{7}{16(s+2)(s+6)}.
+\]
+特别地，
+\begin{align*}
+ I_9&>D_9=\frac{50321}{1761760}>\left(\frac23\right)^9,\\
+ I_8&<D_8+\frac{7}{16\cdot10\cdot14}
+          =\frac{77477}{2059200}<\left(\frac23\right)^8.
+\end{align*}
+于是 $\HC(B^{(9)})<3/2<\HC(B^{(8)})$。由幂平均的单调性，两种 Hardy 常数均关于 $s$ 单调不增。因此当 $s\ge9$ 时，$\HC(\Bs)<3/2$。再由定理~\ref{thm:hardy}，即得 $s\ge11$ 时的严格分离。
+\end{proof}
+
+特别地，使用前两个前缀给出的下界，就能对所有 $s\ge9$ 得到 $\HC(\Cs)>\HC(\Bs)$。要确定 $\HC(\Cs)$ 的精确值，还需第~\ref{sec:proof} 节的上界。
+
+\subsection{临界参数}
+令 $E=\{s>0:\HC(\Cs)=3/2\}$。由上述界和单调性，$[11,\infty)\subset E\subset(8,\infty)$。为了说明左端点属于 $E$，注意到
+\[
+ \HC(\Cs)=\sup_{\substack{x\in\mathcal X\\ N\ge1}}
+          \frac{\sum_{n=1}^N\cx(x)}{S(x)}.
+\]
+上确界中的每个函数都关于 $s$ 连续，因而上确界函数下半连续。该函数以 $3/2$ 为下界，所以 $E$ 在 $(0,\infty)$ 中相对闭。于是
+\[
+ E=[s_*,\infty),\qquad 8<s_*:=\inf E\le11 .
+\]
+\noindent\textbf{待研究问题。} 确定 $s_*$ 的精确值。特别地，$9$ 和 $10$ 是否属于 $E$？式 \eqref{eq:stab} 左侧的最佳系数也尚待确定。
+
+\begin{thebibliography}{9}
+
+\bibitem{P15}
+P.~Pasteczka,
+On some Hardy type inequalities involving generalized means,
+\emph{Publ. Math. Debrecen} \textbf{87} (2015), 167--173.
+\doi{10.5486/PMD.2015.7112}.
+
+\bibitem{P21}
+P.~Pasteczka,
+On the Hardy property of mixed means,
+\emph{Math. Inequal. Appl.} \textbf{24} (2021), 873--885.
+\doi{10.7153/mia-2021-24-60}.
+
+\end{thebibliography}
+\end{document}

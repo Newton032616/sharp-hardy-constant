@@ -1,0 +1,281 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Standalone source. Run twice: xelatex A02-Hardy-en.tex
+% Bibliography included. No external data files are needed.
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=28mm,vmargin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdfauthor={Identical (ChatGPT, OpenAI)},
+  pdftitle={The sharp Hardy constant for negative power means of pairwise arithmetic means}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.4em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+
+\newcommand{\HC}{\mathcal H}
+\newcommand{\Cs}{C^{(s)}}
+\newcommand{\Bs}{B^{(s)}}
+\newcommand{\cx}{C_n^{(s)}}
+\newcommand{\bx}{B_n^{(s)}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+
+\title{The sharp Hardy constant for negative power means\\ of pairwise arithmetic means}
+\author{Identical\thanks{\textbf{AI Use Disclosure.} ChatGPT (OpenAI) was used for literature searches, mathematical reasoning, proof generation and manuscript preparation. The manuscript has not been peer reviewed.}}
+\date{30 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For each initial segment of length at least two of a positive summable sequence, form the arithmetic means of all pairs of distinct indices and then take their power mean of order $-s$. We prove that the sharp Hardy constant is $3/2$ for every real $s\ge 11$. Including the diagonal gives a strictly smaller constant, which disproves the general equality conjectured by Pasteczka. A discrete estimate for overlapping terminal blocks gives a two-sided bound for the deficit in terms of the mass outside the first coordinate. It follows that no positive sequence attains the constant and that every normalized extremizing sequence converges in $\ell^1$ to the first unit vector.
+\end{abstract}
+
+\noindent\textbf{Mathematics Subject Classification (2020).}
+Primary 26D15. Secondary 26E60.\\
+\textbf{Keywords.} Hardy inequality, mixed power mean, sharp constant, stability, extremizing sequence.
+
+\section{Introduction and main results}\label{sec:intro}
+
+Does the diagonal matter in a Hardy inequality for pairwise means? For a vector of length $n$, the diagonal accounts for only $1/n$ of all ordered pairs. Its omission can nevertheless determine the optimal constant, because the first two initial segments already impose a lower bound that persists as the power tends to $-\infty$.
+
+Let $\mathcal X=\{x\in\ell^1:x_j>0\ \text{for all }j\}$, write $S(x)=\sum_{j\ge1}x_j$, and put $y_{ij}=(x_i+x_j)/2$. For $s>0$ set $C_1^{(s)}(x)=B_1^{(s)}(x)=x_1$. For $n\ge2$ define
+\begin{align}
+ \cx(x)&=\left(\binom{n}{2}^{-1}\sum_{1\le i<j\le n}y_{ij}^{-s}\right)^{-1/s},
+ \label{eq:C}\\
+ \bx(x)&=\left(\frac{1}{n^2}\sum_{i,j=1}^n y_{ij}^{-s}\right)^{-1/s}.
+ \label{eq:B}
+\end{align}
+Both means depend only on the first $n$ entries. In \eqref{eq:C} the indices must be distinct, but equal values are allowed. For either family $M=(M_n)_{n\ge1}$ write
+\[
+  \mathcal R_M(x)=\frac{\sum_{n\ge1} M_n(x)}{S(x)},\qquad
+  \HC(M)=\sup_{x\in\mathcal X}\mathcal R_M(x).
+\]
+Thus $\HC(M)$ is the least constant in the corresponding Hardy inequality.
+
+Pasteczka \cite[Corollary~1]{P15} established finiteness for $\Cs$ as part of a wider classification. In \cite[\S4, p.~880]{P21} he conjectured that passing from distinct pairs to all ordered pairs preserves the Hardy constant in general. With outer and inner power orders $p,q\le1$, his Theorem~2 gives the all-pairs constant and proves equality when $p>q$. Here $p=-s$ and $q=1$. Although the two means have the same limit after evaluation at $(1,1/2,\ldots,1/n)$ and multiplication by $n$ \cite[Lemma~8]{P21}, their Hardy constants separate.
+
+\begin{theorem}[Sharp constant]\label{thm:hardy}
+For every real $s\ge11$ and every $x\in\mathcal X$,
+\begin{equation}\label{eq:main}
+  \sum_{n\ge1}\cx(x)\le\frac32 S(x).
+\end{equation}
+The constant is optimal, i.e., $\HC(\Cs)=3/2$.
+\end{theorem}
+
+\begin{corollary}[Strict separation]\label{cor:gap}
+For $s\ge11$ one has $\HC(\Bs)<\HC(\Cs)=3/2$. More generally, $\HC(\Bs)<3/2\le\HC(\Cs)$ for all $s\ge9$.
+\end{corollary}
+
+\begin{corollary}[Stability]\label{cor:stab}
+For $s\ge11$ and $x\in\mathcal X$,
+\begin{equation}\label{eq:stab}
+ \frac{31}{2400}\left(1-\frac{x_1}{S(x)}\right)
+ \le \frac32-\mathcal R_{\Cs}(x)
+ \le \frac32\left(1-\frac{x_1}{S(x)}\right).
+\end{equation}
+\end{corollary}
+
+\begin{corollary}[Extremizing sequences]\label{cor:ext}
+Fix $s\ge11$. There is no maximizer in $\mathcal X$. For any sequence $\{x^{(r)}\}_{r\ge1}\subset\mathcal X$, the following are equivalent, with $e_1=(1,0,\ldots)$.
+\[
+ \mathcal R_{\Cs}(x^{(r)})\longrightarrow\tfrac32
+ \quad\Longleftrightarrow\quad
+ \frac{x^{(r)}_1}{S(x^{(r)})}\longrightarrow1
+ \quad\Longleftrightarrow\quad
+ \left\|\frac{x^{(r)}}{S(x^{(r)})}-e_1\right\|_1\longrightarrow0 .
+\]
+\end{corollary}
+
+The proof keeps pairs from a short terminal block of each decreasing prefix. The key point is the negative boundary term in Lemma~\ref{lem:block}. It absorbs the extra contribution of the second entry. We keep track of the first entry before rearrangement, since replacing it by the largest one would lose the concentration criterion.
+
+\section{A discrete estimate for terminal blocks}\label{sec:blocks}
+
+For $n\ge3$ define the block length $k_n$ and its arithmetic mean $L_n$ by
+\begin{equation}\label{eq:blocks}
+ k_n=\left\lfloor\frac{n+5}{4}\right\rfloor,\qquad
+ L_n(z)=\frac{1}{k_n}\sum_{j=n-k_n+1}^{n}z_j.
+\end{equation}
+The shift by five ensures that each block has at least two entries, avoids the first entry and contains enough pairs for a uniform estimate.
+
+\begin{lemma}[Restriction to a block]\label{lem:local}
+For every positive vector $z$ of length $n\ge3$ and every $s>0$,
+\[
+  \cx(z)\le
+  \left(\frac{n(n-1)}{k_n(k_n-1)}\right)^{1/s}L_n(z)
+  \le 16^{1/s}L_n(z).
+\]
+\end{lemma}
+\begin{proof}
+Retain in \eqref{eq:C} only the pairs within the last $k_n$ entries. The exponent $-1/s$ reverses the inequality. Renormalizing by $\binom{k_n}{2}$ yields the first factor times the power mean of order $-s$ on the retained pairs. This power mean is bounded by their arithmetic mean, which equals $L_n(z)$ since each entry occurs in $k_n-1$ pairs.
+
+By integrality, $(n+2)/4\le k_n\le n-1$. For $n=3$ the ratio is $3$. For $n\ge4$,
+\[
+ 16 k_n(k_n-1)\ge(n+2)(n-2)=n^2-4\ge n(n-1).\qedhere
+\]
+\end{proof}
+
+Write $w_+=\max\{w,0\}$. The following estimate will control the contribution of blocks crossing a fixed index.
+
+\begin{lemma}\label{lem:sum}
+For each integer $a\ge7$,
+\begin{equation}\label{eq:sum}
+ \sum_{d=1}^{\infty}\left(\frac{a-3d}{a+d}\right)_+
+ \le \frac{11a}{72}-\frac49.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $r=\lfloor a/3\rfloor$. Only $d\le r$ need be considered. The identity
+\[
+ (1-3v)\left(1-\frac{3v}{4}\right)-\frac{1-3v}{1+v}
+ =\frac{v(1-3v)^2}{4(1+v)}\ge0\qquad(v\ge0)
+\]
+gives a quadratic majorant on putting $v=d/a$. Its sum is
+\begin{align*}
+ F&=\sum_{d=1}^r\left(1-\frac{15d}{4a}+\frac{9d^2}{4a^2}\right)\\
+  &= r-\frac{15r(r+1)}{8a}+\frac{3r(r+1)(2r+1)}{8a^2}.
+\end{align*}
+Writing $a=3r+h$ and expanding yields
+\[
+ F=\frac{11a}{72}-\frac12+\frac{E_h}{72a^2},\qquad
+ (E_0,E_1,E_2)=(9a,27a-2,27a+2).
+\]
+Since $E_h\le27a+2\le4a^2$ for $a\ge7$, the last term is at most $1/18$.
+\end{proof}
+
+\begin{lemma}[Terminal block inequality]\label{lem:block}
+If $N\ge3$ and $z_1\ge z_2\ge\cdots\ge z_N\ge0$, then
+\begin{equation}\label{eq:block}
+ \sum_{n=3}^N L_n(z)
+ \le\frac{83}{72}\sum_{j=2}^N z_j-\frac{19}{36}z_2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $k_n\le n-1$, the first entry never occurs. Write the left side as $\sum_{j=2}^N w_jz_j$ and put $A_m=\sum_{j=2}^m w_j$ for $2\le m\le N$. To compute $A_m$, apply the sum of block averages to the vector with ones through index $m$ and zeros thereafter. Each block ending at $n\le m$ contributes one. For $n=m+d$ the number of ones in the block is $(k_{m+d}-d)_+$. Hence
+\begin{equation}\label{eq:weight}
+ A_m=m-2+\sum_{d=1}^{N-m}\left(1-\frac{d}{k_{m+d}}\right)_+ .
+\end{equation}
+This includes $m=2$ and $m=N$, with the empty sum taken as zero. Put $a=m+5$. As $k_{m+d}\le(a+d)/4$ and $1-d/t$ increases in $t>0$, Lemma~\ref{lem:sum} gives
+\begin{align*}
+ A_m &\le m-2+\sum_{d=1}^{\infty}\left(\frac{a-3d}{a+d}\right)_+\\
+     &\le m-2+\frac{11(m+5)}{72}-\frac49
+      =\frac{83}{72}(m-1)-\frac{19}{36}.
+\end{align*}
+Set $z_{N+1}=0$. Summation by parts and $z_m-z_{m+1}\ge0$ give
+\begin{align*}
+ \sum_{j=2}^N w_jz_j
+  &=\sum_{m=2}^N A_m(z_m-z_{m+1})\\
+  &\le\sum_{m=2}^N\left(\frac{83}{72}(m-1)-\frac{19}{36}\right)(z_m-z_{m+1})\\
+  &=\frac{83}{72}\sum_{j=2}^N z_j-\frac{19}{36}z_2.\qedhere
+\end{align*}
+\end{proof}
+
+\section{Sharpness, stability and concentration}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hardy} and Corollary~\ref{cor:stab}]
+Fix $N\ge3$ and let $z_1\ge\cdots\ge z_N$ be the decreasing rearrangement of $x_1,\ldots,x_N$. For each $n\le N$ the $j$th largest entry of the original prefix is at most $z_j$ for $1\le j\le n$. By symmetry and coordinatewise monotonicity, $\cx(x)\le\cx(z)$. For $n=1$ the gain is exactly $z_1-x_1$, so
+\begin{equation}\label{eq:sort}
+ \sum_{n=1}^N \cx(x)\le \sum_{n=1}^N \cx(z)-(z_1-x_1).
+\end{equation}
+
+Since $129^{11}>16\cdot100^{11}$, for $s\ge11$ we have $16^{1/s}<129/100$. The first two terms sum to $(3z_1+z_2)/2$. Lemmas~\ref{lem:local} and~\ref{lem:block} now imply
+\begin{align}
+ \sum_{n=1}^N \cx(z)
+ &\le\frac32 z_1+\frac12 z_2+
+ \frac{129}{100}\left(\frac{83}{72}\sum_{j=2}^N z_j-\frac{19}{36}z_2\right)\notag\\
+ &=\frac32 z_1+\frac{3569}{2400}\sum_{j=2}^N z_j
+   -\frac{217}{1200}z_2 .\label{eq:strong}
+\end{align}
+Put $\delta=31/2400$ and $S_N=\sum_{j=1}^N x_j$. Combining \eqref{eq:sort} and \eqref{eq:strong} and using $z_1\ge x_1$ yields
+\begin{align*}
+ \frac32 S_N-\sum_{n=1}^N \cx(x)
+ &\ge\delta(S_N-z_1)+(z_1-x_1)+\frac{217}{1200}z_2\\
+ &\ge\delta(S_N-x_1).
+\end{align*}
+The nonnegative partial sums on the left of \eqref{eq:main} are bounded by $3S(x)/2$. Passing to the limit proves \eqref{eq:main} and the lower bound in \eqref{eq:stab}. The reverse estimate follows from
+\[
+ \sum_{n\ge1}\cx(x)\ge C_1^{(s)}(x)+C_2^{(s)}(x)
+  =\frac32 x_1+\frac12 x_2 .
+\]
+For $\varepsilon>0$ take $x_1=1$ and $x_j=\varepsilon 2^{1-j}$ for $j\ge2$. Then $S(x)=1+\varepsilon$, and the ratio is at least $3/[2(1+\varepsilon)]$. Letting $\varepsilon\downarrow0$ proves sharpness. This lower bound for $\HC(\Cs)$ works for all $s>0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:ext}]
+Every $x\in\mathcal X$ satisfies $x_1<S(x)$, so \eqref{eq:stab} gives a strictly positive deficit. The equivalences follow from the same estimate and the identity
+\[
+ \left\|\frac{x}{S(x)}-e_1\right\|_1
+ =\left|1-\frac{x_1}{S(x)}\right|+\frac{\sum_{j\ge2}x_j}{S(x)}
+ =2\left(1-\frac{x_1}{S(x)}\right).\qedhere
+\]
+\end{proof}
+
+\section{The effect of the diagonal}\label{sec:gap}
+
+For $n\ge2$, convexity of $t\mapsto t^{-s}$ gives $y_{ij}^{-s}\le(x_i^{-s}+x_j^{-s})/2$. Averaging over distinct pairs yields
+\[
+ (\cx(x))^{-s}\le\frac1n\sum_{i=1}^n x_i^{-s},\qquad
+ (\bx(x))^{-s}=\frac{n-1}{n}(\cx(x))^{-s}
+                     +\frac{1}{n^2}\sum_{i=1}^n x_i^{-s}.
+\]
+Thus $\bx(x)\le\cx(x)$ and $\HC(\Bs)\le\HC(\Cs)$. A strict gap between the suprema requires a separate argument.
+
+\begin{proof}[Proof of Corollary~\ref{cor:gap}]
+Applying \cite[Theorem~2 and (4.1)]{P21} with $p=-s$ and $q=1$ gives
+\begin{equation}\label{eq:int}
+ I_s:=\HC(\Bs)^{-s}
+   =\int_0^1\!\!\int_0^1\left(\frac{2uv}{u+v}\right)^s\,dv\,du .
+\end{equation}
+Set the integrand to zero at the origin. By symmetry, integrate over $0<v<u<1$ and double the result. With $v=ut$ followed by $y=2t/(1+t)$ we obtain
+\begin{align}
+ I_s
+ &=\frac{2}{s+2}\int_0^1\left(\frac{2t}{1+t}\right)^s dt
+   =\frac{1}{s+2}\int_0^1\frac{y^s}{(1-y/2)^2}\,dy\notag\\
+ &=\frac1{s+2}\sum_{j=0}^{\infty}\frac{j+1}{2^j(s+j+1)} .\label{eq:series}
+\end{align}
+Monotone convergence justifies termwise integration. Denote the sum through $j=4$, including the prefactor, by $D_s$. Since $\sum_{j\ge5}(j+1)2^{-j}=7/16$,
+\[
+ D_s<I_s<D_s+\frac{7}{16(s+2)(s+6)}.
+\]
+In particular,
+\begin{align*}
+ I_9&>D_9=\frac{50321}{1761760}>\left(\frac23\right)^9,\\
+ I_8&<D_8+\frac{7}{16\cdot10\cdot14}
+          =\frac{77477}{2059200}<\left(\frac23\right)^8.
+\end{align*}
+Consequently $\HC(B^{(9)})<3/2<\HC(B^{(8)})$. Power-mean monotonicity makes both Hardy constants nonincreasing in $s$. Hence $\HC(\Bs)<3/2$ for $s\ge9$. Theorem~\ref{thm:hardy} proves the claimed separation for $s\ge11$.
+\end{proof}
+
+For $s\ge9$, separation uses only the two-prefix lower bound for $\HC(\Cs)$. The block estimate supplies the matching upper bound for $s\ge11$.
+
+\subsection{The transition parameter}
+Let $E=\{s>0:\HC(\Cs)=3/2\}$. The preceding bounds and monotonicity give $[11,\infty)\subset E\subset(8,\infty)$. To see that the left endpoint belongs to $E$, observe that
+\[
+ \HC(\Cs)=\sup_{\substack{x\in\mathcal X\\ N\ge1}}
+          \frac{\sum_{n=1}^N\cx(x)}{S(x)}.
+\]
+Each function under the supremum is continuous in $s$, so the supremum is lower semicontinuous. Since it is bounded below by $3/2$, the set $E$ is relatively closed in $(0,\infty)$. Thus
+\[
+ E=[s_*,\infty),\qquad 8<s_*:=\inf E\le11 .
+\]
+\noindent\textbf{Open problem.} Determine $s_*$. In particular, which of $9$ and $10$ belong to $E$? The best lower coefficient in \eqref{eq:stab} remains to be found.
+
+\begin{thebibliography}{9}
+
+\bibitem{P15}
+P.~Pasteczka,
+On some Hardy type inequalities involving generalized means,
+\emph{Publ. Math. Debrecen} \textbf{87} (2015), 167--173.
+\doi{10.5486/PMD.2015.7112}.
+
+\bibitem{P21}
+P.~Pasteczka,
+On the Hardy property of mixed means,
+\emph{Math. Inequal. Appl.} \textbf{24} (2021), 873--885.
+\doi{10.7153/mia-2021-24-60}.
+
+\end{thebibliography}
+\end{document}
