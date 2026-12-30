@@ -2,6 +2,8 @@
 
 **Identical** · 30 December 2026 · Mathematical preprint
 
+**[Read in English (PDF)](./A02-Hardy-en.pdf)** · **[阅读中文版（PDF）](./A02-Hardy-zh.pdf)**
+
 [English LaTeX source](./A02-Hardy-en.tex) · [中文 LaTeX 源文件](./A02-Hardy-zh.tex) · [中文摘要](#中文摘要) · [Build instructions](#build-instructions)
 
 > **AI Use Disclosure**  
